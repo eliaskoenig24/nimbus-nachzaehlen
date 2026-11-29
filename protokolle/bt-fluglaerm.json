@@ -1,0 +1,29 @@
+{
+  "format": "ocv-ledger-v2",
+  "question": {
+    "questionId": "bt-fluglaerm",
+    "text": "Soll der Bundestag die Änderung des Luftverkehrsgesetzes zum Fluglärmschutz beschließen?",
+    "options": [
+      "Ja",
+      "Nein",
+      "Enthaltung"
+    ],
+    "scope": "9982192662430834627212210260295753639693790028336579724083818671919206205870",
+    "eligible": {
+      "weitere": {
+        "roots": [
+          "15852043465554103451812506903845848937180524494471547632309675551556521086306"
+        ],
+        "sizes": [
+          2
+        ],
+        "leaves": [
+          "0",
+          "14104274282169124362202612666218092812777776846487550161742952573233697574314"
+        ]
+      }
+    },
+    "importanceScale": 5
+  },
+  "entries": []
+}

@@ -1,0 +1,29 @@
+{
+  "format": "ocv-ledger-v2",
+  "question": {
+    "questionId": "bt-reservestaerkung",
+    "text": "Soll der Bundestag das Reservestärkungsgesetz für die Bundeswehr beschließen?",
+    "options": [
+      "Ja",
+      "Nein",
+      "Enthaltung"
+    ],
+    "scope": "5313154175680161272656509428596455327173086479748884538150858838203299017550",
+    "eligible": {
+      "weitere": {
+        "roots": [
+          "15852043465554103451812506903845848937180524494471547632309675551556521086306"
+        ],
+        "sizes": [
+          2
+        ],
+        "leaves": [
+          "0",
+          "14104274282169124362202612666218092812777776846487550161742952573233697574314"
+        ]
+      }
+    },
+    "importanceScale": 5
+  },
+  "entries": []
+}

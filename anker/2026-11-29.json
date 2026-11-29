@@ -1,0 +1,36 @@
+{
+  "format": "ocv-anchor-v1",
+  "questions": [
+    {
+      "questionId": "bt-baurecht-reform",
+      "entries": 0,
+      "lastHash": "c8a8c35de1bc70e346f82ba5314ab0447eb05ca78d9a5c5d1bcb66f876a57c80"
+    },
+    {
+      "questionId": "bt-buerokratie-landwirtschaft",
+      "entries": 0,
+      "lastHash": "785d45549004862bbe548866de4553cc18a7f6a80dcd2711ac86f82a4d436ad4"
+    },
+    {
+      "questionId": "bt-fluglaerm",
+      "entries": 0,
+      "lastHash": "2a65571ec01d9e1d02313fcc89a8d9f7128e475e521dac24b3ba8e7d66dd99b3"
+    },
+    {
+      "questionId": "bt-organspende-widerspruch",
+      "entries": 1,
+      "lastHash": "6d6b8296f1c7d138f55d5d918687763d03b3cb6b9d5dcff15b80595a826227b5"
+    },
+    {
+      "questionId": "bt-reservestaerkung",
+      "entries": 0,
+      "lastHash": "db595bb5ee5712b742f01b87d15e2b868ecb619032cbdd933c2d410a0440da09"
+    },
+    {
+      "questionId": "bt-wohngeld-reform",
+      "entries": 0,
+      "lastHash": "6e11c092d398fd90487ce77cb508668179b2b3470dc1c3ac6b4f2d0159f23676"
+    }
+  ],
+  "anchorHash": "b828b6f8a0bdc629f2341142315df1dc49d6cc948cb66dbdfbfcbf56e08b8349"
+}

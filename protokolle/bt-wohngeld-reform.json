@@ -1,0 +1,29 @@
+{
+  "format": "ocv-ledger-v2",
+  "question": {
+    "questionId": "bt-wohngeld-reform",
+    "text": "Soll der Bundestag die Wohngeld-Reform mit Einsparungen und Vereinfachungen beschließen?",
+    "options": [
+      "Ja",
+      "Nein",
+      "Enthaltung"
+    ],
+    "scope": "6766351142949454198164431158109087870055991141537113126029718345847115306654",
+    "eligible": {
+      "weitere": {
+        "roots": [
+          "15852043465554103451812506903845848937180524494471547632309675551556521086306"
+        ],
+        "sizes": [
+          2
+        ],
+        "leaves": [
+          "0",
+          "14104274282169124362202612666218092812777776846487550161742952573233697574314"
+        ]
+      }
+    },
+    "importanceScale": 5
+  },
+  "entries": []
+}
