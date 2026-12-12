@@ -79,6 +79,8 @@ async function main(): Promise<number> {
   }
   console.log(`Abgestimmt haben: ${t.voters} (je Stimmkennung zählt nur die letzte Stimme)`)
   q.options.forEach((option, i) => console.log(`  ${option}: ${t.totals[i]}`))
+  // „Siehst du das auch so?“ (E38): Ja und Nein je Satz, nicht beantwortet zählt bei keinem.
+  q.statements?.forEach((text, k) => console.log(`  Satz ${k + 1} „${text}“: ${t.statementTotals?.[k]?.yes ?? 0} Ja, ${t.statementTotals?.[k]?.no ?? 0} Nein`))
   console.log(ok ? "Ergebnis: alles geprüft und in Ordnung." : "Ergebnis: gezählt, aber mit Fehlern (siehe oben).")
   return ok ? 0 : 1
 }

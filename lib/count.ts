@@ -15,7 +15,7 @@ import {
   type Sha256,
   type VoteProof,
 } from "./format.ts"
-import { answerValues, decodeAnswer } from "./answer.ts"
+import { answerValues, decodeAnswer, MARK_NO, MARK_YES, MAX_STATEMENTS } from "./answer.ts"
 
 /** What is published about a question; everything needed to check and count it. */
 export type PublishedQuestion = {
@@ -32,6 +32,8 @@ export type PublishedQuestion = {
   eligible: Record<string, EligibleGroup>
   /** „Wie wichtig ist dir das?“ 1 to this number, inside the answer (./answer.ts). Absent = no importance. */
   importanceScale?: number
+  /** „Siehst du das auch so?“ (E38): up to three statements, each Ja/Nein inside the answer. Absent = none. */
+  statements?: string[]
 }
 
 export type EligibleGroup = { leaves: string[]; sizes: number[]; roots: string[] }
@@ -150,6 +152,8 @@ export type Tally = {
   totals: number[]
   /** Sum of the importance given, per option (null for questions without importance). */
   importanceSums: number[] | null
+  /** Per statement how many said Ja and Nein (null for questions without statements). Not answered = neither. */
+  statementTotals: { yes: number; no: number }[] | null
 }
 
 /**
@@ -162,6 +166,11 @@ export async function tally(q: PublishedQuestion, entries: LedgerEntry[], sha256
   const scale = q.importanceScale
   if (scale !== undefined && (!Number.isInteger(scale) || scale < 2 || scale > 10)) {
     questionProblems.push("Ungültige Skala für die Wichtigkeit")
+  }
+  const st = q.statements
+  if (st !== undefined && (!Array.isArray(st) || st.length < 1 || st.length > MAX_STATEMENTS ||
+      st.some((x) => typeof x !== "string" || x.trim() === ""))) {
+    questionProblems.push(`Ungültige Sätze (1 bis ${MAX_STATEMENTS} nicht leere Sätze)`)
   }
   for (const [groupId, e] of Object.entries(q.eligible)) {
     const problem = eligibleProblem(e)
@@ -177,6 +186,7 @@ export async function tally(q: PublishedQuestion, entries: LedgerEntry[], sha256
     voters: 0,
     totals: q.options.map(() => 0),
     importanceSums: q.importanceScale === undefined ? null : q.options.map(() => 0),
+    statementTotals: q.statements === undefined ? null : q.statements.map(() => ({ yes: 0, no: 0 })),
   }
   if (!chain.ok || questionProblems.length > 0) return result
 
@@ -197,9 +207,13 @@ export async function tally(q: PublishedQuestion, entries: LedgerEntry[], sha256
   }
   result.voters = lastByNullifier.size
   for (const answer of lastByNullifier.values()) {
-    const { choice, importance } = decodeAnswer(q, answer)
+    const { choice, importance, marks } = decodeAnswer(q, answer)
     result.totals[choice]++
     if (result.importanceSums && importance !== null) result.importanceSums[choice] += importance
+    marks.forEach((m, k) => {
+      if (m === MARK_YES) result.statementTotals![k].yes++
+      else if (m === MARK_NO) result.statementTotals![k].no++
+    })
   }
   return result
 }
