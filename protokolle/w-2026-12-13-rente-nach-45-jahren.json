@@ -1,0 +1,29 @@
+{
+  "format": "ocv-ledger-v2",
+  "question": {
+    "questionId": "w-2026-12-13-rente-nach-45-jahren",
+    "text": "Soll der Bundestag die abschlagsfreie Rente nach 45 Beitragsjahren abschaffen?",
+    "options": [
+      "Ja",
+      "Ist okay für mich",
+      "Nein"
+    ],
+    "scope": "9284197988208065700702733248204834637099073733232827257916287686654557754927",
+    "eligible": {
+      "weitere": {
+        "roots": [
+          "8193933979429451755043972088247081085496261820168823734329519478359708516432"
+        ],
+        "sizes": [
+          3
+        ],
+        "leaves": [
+          "0",
+          "0",
+          "14742309198178031064660012314749370949216885499202550745543938532333601228695"
+        ]
+      }
+    }
+  },
+  "entries": []
+}
