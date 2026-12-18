@@ -1,0 +1,30 @@
+{
+  "format": "ocv-ledger-v2",
+  "question": {
+    "questionId": "l-mv-2026-12-20-handyverbot",
+    "text": "Soll der Landtag Mecklenburg-Vorpommern private Handys an Schulen bis Klasse 6 gesetzlich verbieten?",
+    "options": [
+      "Ja",
+      "Ist okay für mich",
+      "Nein"
+    ],
+    "scope": "19247591501527930180188226212543540630317445656436098138624214460921845150703",
+    "eligible": {
+      "weitere": {
+        "roots": [
+          "117009379212114661717931479671795014442569981393115969482433079733702126952"
+        ],
+        "sizes": [
+          4
+        ],
+        "leaves": [
+          "0",
+          "0",
+          "0",
+          "8215324919996914467862284382020770772741486723642630882771800481747985668681"
+        ]
+      }
+    }
+  },
+  "entries": []
+}

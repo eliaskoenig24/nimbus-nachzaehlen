@@ -1,0 +1,30 @@
+{
+  "format": "ocv-ledger-v2",
+  "question": {
+    "questionId": "l-sn-2026-12-20-neue-schulden",
+    "text": "Soll der Sächsische Landtag für 2027 und 2028 rund 1,5 Milliarden Euro neue Schulden aufnehmen?",
+    "options": [
+      "Ja",
+      "Ist okay für mich",
+      "Nein"
+    ],
+    "scope": "1683206187228524199032081896248590797642570302191332971687109085771438770504",
+    "eligible": {
+      "weitere": {
+        "roots": [
+          "117009379212114661717931479671795014442569981393115969482433079733702126952"
+        ],
+        "sizes": [
+          4
+        ],
+        "leaves": [
+          "0",
+          "0",
+          "0",
+          "8215324919996914467862284382020770772741486723642630882771800481747985668681"
+        ]
+      }
+    }
+  },
+  "entries": []
+}

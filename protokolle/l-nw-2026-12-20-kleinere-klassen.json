@@ -1,0 +1,30 @@
+{
+  "format": "ocv-ledger-v2",
+  "question": {
+    "questionId": "l-nw-2026-12-20-kleinere-klassen",
+    "text": "Soll die Landesregierung von Nordrhein-Westfalen Lehrerstellen an Grundschulen für kleinere Klassen erhalten, statt sie zu streichen?",
+    "options": [
+      "Ja",
+      "Ist okay für mich",
+      "Nein"
+    ],
+    "scope": "11799087892628671704930813327418064974920437092412565859170171691444521544176",
+    "eligible": {
+      "weitere": {
+        "roots": [
+          "117009379212114661717931479671795014442569981393115969482433079733702126952"
+        ],
+        "sizes": [
+          4
+        ],
+        "leaves": [
+          "0",
+          "0",
+          "0",
+          "8215324919996914467862284382020770772741486723642630882771800481747985668681"
+        ]
+      }
+    }
+  },
+  "entries": []
+}

@@ -1,0 +1,30 @@
+{
+  "format": "ocv-ledger-v2",
+  "question": {
+    "questionId": "l-be-2026-12-20-wohnungskonzerne",
+    "text": "Soll das Abgeordnetenhaus von Berlin große Wohnungskonzerne gegen Entschädigung vergesellschaften?",
+    "options": [
+      "Ja",
+      "Ist okay für mich",
+      "Nein"
+    ],
+    "scope": "8939391584941982257043748083802712046154794839007215504855474655385314942817",
+    "eligible": {
+      "weitere": {
+        "roots": [
+          "117009379212114661717931479671795014442569981393115969482433079733702126952"
+        ],
+        "sizes": [
+          4
+        ],
+        "leaves": [
+          "0",
+          "0",
+          "0",
+          "8215324919996914467862284382020770772741486723642630882771800481747985668681"
+        ]
+      }
+    }
+  },
+  "entries": []
+}

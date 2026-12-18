@@ -1,0 +1,30 @@
+{
+  "format": "ocv-ledger-v2",
+  "question": {
+    "questionId": "l-sl-2026-12-20-arbeitskammer",
+    "text": "Soll der Landtag des Saarlandes die Pflichtbeiträge zur Arbeitskammer senken?",
+    "options": [
+      "Ja",
+      "Ist okay für mich",
+      "Nein"
+    ],
+    "scope": "14184277073073501073286986661768131266851859902320968147555853867736558197480",
+    "eligible": {
+      "weitere": {
+        "roots": [
+          "117009379212114661717931479671795014442569981393115969482433079733702126952"
+        ],
+        "sizes": [
+          4
+        ],
+        "leaves": [
+          "0",
+          "0",
+          "0",
+          "8215324919996914467862284382020770772741486723642630882771800481747985668681"
+        ]
+      }
+    }
+  },
+  "entries": []
+}
