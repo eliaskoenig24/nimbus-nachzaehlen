@@ -16,6 +16,8 @@ import {
   type VoteProof,
 } from "./format.ts"
 import { answerValues, decodeAnswer, MARK_NO, MARK_YES, MAX_STATEMENTS } from "./answer.ts"
+import { questionMembersProblem, type MemberEntry } from "./members.ts"
+import { emptyFrontier, frontierRoot, pushLeaf } from "./tree.ts"
 
 /** What is published about a question; everything needed to check and count it. */
 export type PublishedQuestion = {
@@ -28,8 +30,14 @@ export type PublishedQuestion = {
    * admission. sizes[0] = members at opening; every later size marks a brand-new person who
    * registered while the question ran. roots[i] is the root of the first sizes[i] leaves.
    * The list only grows; a device change never adds the new device to a running question.
+   * Only questions opened before E54; newer ones have `trees` instead.
    */
-  eligible: Record<string, EligibleGroup>
+  eligible?: Record<string, EligibleGroup>
+  /**
+   * Questions opened after E54 (tree in blocks): per group the members at opening (prefixSize) and now
+   * (size). Same rule as `eligible`. Members and roots are published separately (TreeData).
+   */
+  trees?: Record<string, { prefixSize: number; size: number; memberSeq?: number }>
   /** „Wie wichtig ist dir das?“ 1 to this number, inside the answer (./answer.ts). Absent = no importance. */
   importanceScale?: number
   /** „Siehst du das auch so?“ (E38): up to three statements, each Ja/Nein inside the answer. Absent = none. */
@@ -37,6 +45,47 @@ export type PublishedQuestion = {
 }
 
 export type EligibleGroup = { leaves: string[]; sizes: number[]; roots: string[] }
+
+/** Published members and roots of one group of a question with a tree in blocks (ledger file v3). */
+export type TreeData = {
+  leaves: string[]
+  roots: { size: number; root: string }[]
+  /** Public member log of the group (R2): the question's members must come from it. */
+  members?: MemberEntry[]
+}
+
+/**
+ * Late joiners come into a running question in rounds of this many (E56): the new person and at least 20 others.
+ * A vote of a late joiner can then only be traced to one of 21 new people, never to the single one who just registered.
+ */
+export const ADMISSION_ROUND = 21
+
+/**
+ * Recomputes every root of a tree in blocks from its members: the first at prefixSize, then one after each full
+ * admission round (E56). A smaller round would make late voters traceable, so it is reported.
+ * Returns a problem text, or null if everything matches.
+ */
+export function treeProblem(info: { prefixSize: number; size: number }, data: TreeData | undefined): string | null {
+  if (!data || !Array.isArray(data.leaves) || !Array.isArray(data.roots)) return "Mitglieder oder Wurzeln fehlen"
+  const { prefixSize, size } = info
+  if (!Number.isSafeInteger(prefixSize) || !Number.isSafeInteger(size) || prefixSize < 0 || size < prefixSize) return "ungültige Größen"
+  if (data.leaves.length !== size) return "Anzahl der Mitglieder passt nicht"
+  if ((size - prefixSize) % ADMISSION_ROUND !== 0) return `Aufnahmerunde kleiner als ${ADMISSION_ROUND}: Nachzügler wären erkennbar`
+  if (data.roots.length !== (size - prefixSize) / ADMISSION_ROUND + 1) return "Anzahl der Wurzeln passt nicht"
+  if (data.leaves.some((l) => typeof l !== "string" || !NUMBER.test(l))) return "ungültiges Mitglied in der Liste"
+  let f = emptyFrontier()
+  for (let i = 0; i <= size; i++) {
+    // Late joiners are brand-new people: never a "0".
+    if (i > prefixSize && data.leaves[i - 1] === "0") return "leerer Platz unter den Nachzüglern"
+    if (i >= prefixSize && (i - prefixSize) % ADMISSION_ROUND === 0) {
+      const r = data.roots[(i - prefixSize) / ADMISSION_ROUND]
+      if (r?.size !== i) return "Größen der Wurzeln passen nicht"
+      if (r.root !== frontierRoot(f)) return `Wurzel bei ${i} Mitgliedern passt nicht`
+    }
+    if (i < size) f = pushLeaf(f, i, data.leaves[i]).frontier
+  }
+  return null
+}
 
 /**
  * Recomputes every root of an eligibility list from its leaves. Returns a problem text, or null if
@@ -106,16 +155,23 @@ export function parseProof(value: unknown): VoteProof | null {
   }
 }
 
-/** Every rule except the (expensive) zero-knowledge check. */
-export function checkVoteRules(q: PublishedQuestion, proof: VoteProof): VoteCheck {
+/**
+ * Every rule except the (expensive) zero-knowledge check. For a question with a tree in blocks, the caller
+ * looks the root up (server: database, recount: published roots) and passes its group, or null.
+ */
+export function checkVoteRules(q: PublishedQuestion, proof: VoteProof, rootGroup?: string | null): VoteCheck {
   // The proof must be made for exactly this question; a proof for another question has
   // another scope, and therefore also another nullifier.
   if (proof.scope !== q.scope) return { ok: false, reason: "wrong_question" }
   // The root must be one published for this question (S3): members at opening, or a brand-new
   // person admitted later. A device added by a device change never gets a root here.
-  const groupId = Object.keys(q.eligible).find(
-    (g) => proof.merkleTreeRoot !== "0" && q.eligible[g].roots.includes(proof.merkleTreeRoot),
-  )
+  const eligible = q.eligible
+  const groupId =
+    proof.merkleTreeRoot === "0"
+      ? undefined
+      : eligible
+        ? Object.keys(eligible).find((g) => eligible[g].roots.includes(proof.merkleTreeRoot))
+        : (rootGroup ?? undefined)
   if (!groupId) return { ok: false, reason: "unknown_root" }
   const answer = Number(proof.message)
   if (!Number.isSafeInteger(answer) || answer < 0 || answer >= answerValues(q)) {
@@ -125,10 +181,14 @@ export function checkVoteRules(q: PublishedQuestion, proof: VoteProof): VoteChec
 }
 
 /** All rules including the zero-knowledge proof. */
-export async function checkVote(q: PublishedQuestion, proofValue: unknown): Promise<VoteCheck> {
+export async function checkVote(
+  q: PublishedQuestion,
+  proofValue: unknown,
+  rootGroup?: (root: string) => string | null | Promise<string | null>,
+): Promise<VoteCheck> {
   const proof = parseProof(proofValue)
   if (!proof) return { ok: false, reason: "malformed_proof" }
-  const rules = checkVoteRules(q, proof)
+  const rules = checkVoteRules(q, proof, rootGroup ? await rootGroup(proof.merkleTreeRoot) : null)
   if (!rules.ok) return rules
   let valid = false
   try {
@@ -160,7 +220,12 @@ export type Tally = {
  * Recounts a question from its published data. Anyone can run this (scripts/count.ts).
  * If the chain is broken, nothing is counted.
  */
-export async function tally(q: PublishedQuestion, entries: LedgerEntry[], sha256: Sha256): Promise<Tally> {
+export async function tally(
+  q: PublishedQuestion,
+  entries: LedgerEntry[],
+  sha256: Sha256,
+  trees?: Record<string, TreeData>,
+): Promise<Tally> {
   const questionProblems: string[] = []
   if ((await questionScopeWith(sha256, q.questionId)) !== q.scope) questionProblems.push("Scope passt nicht zur Fragen-ID")
   const scale = q.importanceScale
@@ -172,10 +237,24 @@ export async function tally(q: PublishedQuestion, entries: LedgerEntry[], sha256
       st.some((x) => typeof x !== "string" || x.trim() === ""))) {
     questionProblems.push(`Ungültige Sätze (1 bis ${MAX_STATEMENTS} nicht leere Sätze)`)
   }
-  for (const [groupId, e] of Object.entries(q.eligible)) {
-    const problem = eligibleProblem(e)
-    if (problem) questionProblems.push(`Gruppe ${groupId}: ${problem}`)
-  }
+  const byRoot = new Map<string, string>()
+  if (q.eligible) {
+    for (const [groupId, e] of Object.entries(q.eligible)) {
+      const problem = eligibleProblem(e)
+      if (problem) questionProblems.push(`Gruppe ${groupId}: ${problem}`)
+    }
+  } else if (q.trees) {
+    for (const [groupId, info] of Object.entries(q.trees)) {
+      const data = trees?.[groupId]
+      const problem =
+        treeProblem(info, data) ??
+        (typeof info.memberSeq !== "number"
+          ? "Stand des Mitgliederprotokolls bei Eröffnung fehlt"
+          : await questionMembersProblem(sha256, groupId, { prefixSize: info.prefixSize, memberSeq: info.memberSeq }, data!.leaves, data!.members))
+      if (problem) questionProblems.push(`Gruppe ${groupId}: ${problem}`)
+      else for (const r of trees![groupId].roots) if (r.root !== "0" && !byRoot.has(r.root)) byRoot.set(r.root, groupId)
+    }
+  } else questionProblems.push("Wer abstimmen darf, ist nicht veröffentlicht")
 
   const chain = await verifyChainWith(sha256, q.questionId, entries)
   const result: Tally = {
@@ -192,7 +271,7 @@ export async function tally(q: PublishedQuestion, entries: LedgerEntry[], sha256
 
   const lastByNullifier = new Map<string, number>()
   for (const e of entries) {
-    const check = await checkVote(q, e.proof)
+    const check = await checkVote(q, e.proof, (root) => byRoot.get(root) ?? null)
     if (!check.ok) {
       result.invalid.push({ seq: e.seq, reason: check.reason })
       continue

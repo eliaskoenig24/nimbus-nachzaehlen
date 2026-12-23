@@ -14,6 +14,12 @@ export const LEDGER_VERSION = "ocv-ledger-v1"
  */
 export const LEDGER_FILE_FORMAT = "ocv-ledger-v2"
 
+/**
+ * v3 (E54): for questions with a tree in blocks. `question.trees` instead of `question.eligible`, and next
+ * to the entries `trees` with the members and every root per group. The hashes of the entries are unchanged.
+ */
+export const LEDGER_FILE_FORMAT_TREES = "ocv-ledger-v3"
+
 /** Semaphore proof as produced by @semaphore-protocol/proof 4.x. */
 export type VoteProof = {
   merkleTreeDepth: number

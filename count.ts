@@ -10,10 +10,10 @@
 import { readFile } from "node:fs/promises"
 import { sha256, type LedgerEntry } from "./lib/chain.ts"
 import { checkAgainstAnchor } from "./lib/anchor.ts"
-import { tally, type PublishedQuestion } from "./lib/count.ts"
-import { LEDGER_FILE_FORMAT } from "./lib/format.ts"
+import { tally, type PublishedQuestion, type TreeData } from "./lib/count.ts"
+import { LEDGER_FILE_FORMAT, LEDGER_FILE_FORMAT_TREES } from "./lib/format.ts"
 
-type LedgerFile = { format: string; question: PublishedQuestion; entries: LedgerEntry[] }
+type LedgerFile = { format: string; question: PublishedQuestion; trees?: Record<string, TreeData>; entries: LedgerEntry[] }
 
 async function load<T = LedgerFile>(source: string): Promise<T> {
   if (/^https?:\/\//.test(source)) {
@@ -34,16 +34,16 @@ async function main(): Promise<number> {
     return 2
   }
   const data = await load(source)
-  if (data.format !== LEDGER_FILE_FORMAT) {
+  if (data.format !== LEDGER_FILE_FORMAT && data.format !== LEDGER_FILE_FORMAT_TREES) {
     console.error(
       data.format === "ocv-ledger-v1"
-        ? "Älteres Format ocv-ledger-v1: Dieses Zählskript erwartet ocv-ledger-v2. Für alte Dateien die frühere Version des Skripts nehmen."
+        ? "Älteres Format ocv-ledger-v1: Dieses Zählskript erwartet ocv-ledger-v2 oder v3. Für alte Dateien die frühere Version des Skripts nehmen."
         : `Unbekanntes Format: ${String(data.format)}. Vielleicht ist dieses Zählskript veraltet; bitte neueste Version holen.`,
     )
     return 2
   }
   const q = data.question
-  const t = await tally(q, data.entries, sha256)
+  const t = await tally(q, data.entries, sha256, data.trees)
 
   console.log(`Frage: ${q.text} (${q.questionId})`)
   console.log(`Einträge im Protokoll: ${t.entries}`)

@@ -36,13 +36,25 @@ zuletzt stand. Fehlt später ein Eintrag oder wurde einer geändert, meldet das 
 Eine GitHub Action (`.github/workflows/anker.yml`) läuft jeden Tag:
 
 1. lädt den aktuellen Anker von `https://nimbus.vote/api/anchor` nach `anker/<datum>.json`,
-2. lädt jedes Prüfprotokoll nach `protokolle/<fragen-id>.json`,
+2. lädt jedes Prüfprotokoll Stapel für Stapel (je 256 Einträge) nach `stapel/<fragen-id>/<nummer>.json` und setzt es
+   in `protokolle/<fragen-id>.json` zusammen. Ein voller Stapel wird nie ein zweites Mal geladen; hat er sich seit dem
+   Speichern verändert, schlägt der Lauf sofort fehl,
 3. zählt jedes Protokoll gegen den letzten früheren Anker nach,
-4. speichert alles als Commit.
+4. lädt den von Nimbus unterschriebenen Stand jeder Frage nach `staende/<fragen-id>/<größe>.txt` und prüft, dass er
+   und **jeder früher gespeicherte Stand** zum heutigen Protokoll passt (nur mit Datei `schluessel.txt`, dem
+   öffentlichen Prüfschlüssel von Nimbus),
+5. speichert alles als Commit.
+
+Unterschriebene Stände kann Nimbus nicht abstreiten. Wer irgendwann einen Stand gespeichert hat, der nicht zum
+heutigen Protokoll passt, hält einen Beweis in der Hand, dass Nimbus verschiedenen Menschen verschiedene Protokolle
+gezeigt hat.
 
 Schlägt Schritt 3 fehl, wird der Lauf rot. Die Commit-Geschichte ist der öffentliche Beleg.
 
 ## Grenzen (ehrlich)
+
+- Gezählt wird weiter das ganze Protokoll in einem Durchgang. Bei sehr vielen Stimmen (viele Millionen) braucht das
+  viel Arbeitsspeicher und Zeit; das Laden ist durch die Stapel schon klein, das Zählen noch nicht.
 
 - Der Betreiber von Nimbus ist auch Besitzer dieses Repositorys und könnte die Geschichte hier
   umschreiben (Force-Push). Schutz bietet, dass **andere** das Repository klonen oder forken: Ihre
