@@ -1,0 +1,157 @@
+{
+  "format": "ocv-anchor-v2",
+  "questions": [
+    {
+      "questionId": "bt-baurecht-reform",
+      "entries": 1,
+      "lastHash": "a1a8fc29e987c1ff217c08b4190f78320c2b35e87c2fd7c69a942b93b83a0e75",
+      "root": "478ebfd186229f2e7a785815d383f48225746b0c2b0392a537c4b8cde38a7968"
+    },
+    {
+      "questionId": "bt-buerokratie-landwirtschaft",
+      "entries": 1,
+      "lastHash": "f2b01033b0254af1a260597586a8686b3232e22f40d8b96046cd8f93a6ba7034",
+      "root": "9ea5b9d2be739e76d5093bd3bcc8ec4d9a998e420cd6dd36cbe52221134a89c4"
+    },
+    {
+      "questionId": "bt-fluglaerm",
+      "entries": 0,
+      "lastHash": "2a65571ec01d9e1d02313fcc89a8d9f7128e475e521dac24b3ba8e7d66dd99b3",
+      "root": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "questionId": "bt-organspende-widerspruch",
+      "entries": 1,
+      "lastHash": "6d6b8296f1c7d138f55d5d918687763d03b3cb6b9d5dcff15b80595a826227b5",
+      "root": "9e8a8d923dd7b976dc98738d176f0954001583def5e82404fa35a2401a903728"
+    },
+    {
+      "questionId": "bt-reservestaerkung",
+      "entries": 1,
+      "lastHash": "600dbc65d469727735fbcc90f0e289f8dc9a77534ba282fb9c1a8a4c9e480ef9",
+      "root": "10be762f7f9f0b11005aec1cdf4b25c6aa1585280cb15d36e67bbc8478606306"
+    },
+    {
+      "questionId": "bt-wohngeld-reform",
+      "entries": 0,
+      "lastHash": "6e11c092d398fd90487ce77cb508668179b2b3470dc1c3ac6b4f2d0159f23676",
+      "root": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "questionId": "l-bb-2026-12-20-handyverbot",
+      "entries": 0,
+      "lastHash": "71af1bb69099f2106037298bc0d11037fd82c7ae141ffd7309ca3e97ad74b526",
+      "root": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "questionId": "l-be-2026-12-20-wohnungskonzerne",
+      "entries": 0,
+      "lastHash": "a96540aafe38e14c559ca5d2d0619ee3fe8cb21fd2d8c4b3828d27d5d85128da",
+      "root": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "questionId": "l-bw-2026-12-20-effizienzgesetz",
+      "entries": 0,
+      "lastHash": "662b71633e39e873de13b37862340eda8ba079d98782a4f3928134c355fac5dc",
+      "root": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "questionId": "l-by-2026-12-20-kita-zuschuss",
+      "entries": 1,
+      "lastHash": "8043579ca485fbb79807168da321634a79730938d24c176c57b5940819e39600",
+      "root": "8712de496598f129e188f708a6668ece3b6655a9280cccbc0dfe5faec1d3d2fc"
+    },
+    {
+      "questionId": "l-hb-2026-12-20-zivilklausel",
+      "entries": 0,
+      "lastHash": "0bb431bee784e606d0838eda28d0a9e6960ca48ac37f7b4d6b7f04e126fc7801",
+      "root": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "questionId": "l-he-2026-12-20-klimagesetz",
+      "entries": 0,
+      "lastHash": "f3b16d4fa7d448969fc6226b5074074f6e3a5082ce302ab004b77061730744ef",
+      "root": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "questionId": "l-hh-2026-12-20-grundschulen",
+      "entries": 0,
+      "lastHash": "bcc55814002ce3e06044eb31176ed836b5403a7bfa6b0c0c4331cdb5c88a040a",
+      "root": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "questionId": "l-mv-2026-12-20-handyverbot",
+      "entries": 0,
+      "lastHash": "ae172054ba95b6397fd5dd24892e6d2f8d7aa82cbd5ed81dc454c023115eac51",
+      "root": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "questionId": "l-ni-2026-12-20-handyverbot",
+      "entries": 0,
+      "lastHash": "f6a9c92684984bd13141aa4741c74b42e945546db383de4c49ce566ac49d2a96",
+      "root": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "questionId": "l-nw-2026-12-20-kleinere-klassen",
+      "entries": 0,
+      "lastHash": "335ec2d1bb93679c8d16a5650a4e1c46ead84b40bc01ed19a7536be0570f2b16",
+      "root": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "questionId": "l-rp-2026-12-20-handyverbot",
+      "entries": 0,
+      "lastHash": "2103936e923692daa9f36b1a6ddfbc6db889f3b59696cf9717202768ba304b60",
+      "root": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "questionId": "l-sh-2026-12-20-ferienwohnungen",
+      "entries": 0,
+      "lastHash": "e2a9e2f5abede9d36134738a1f9aeb0df413f3bc6da8b43bc6fa415123368b4e",
+      "root": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "questionId": "l-sl-2026-12-20-arbeitskammer",
+      "entries": 0,
+      "lastHash": "93bb5e3fbe1bdb4a89f6244b6c137bcae524a754863631fbc6d3887688fdbe3c",
+      "root": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "questionId": "l-sn-2026-12-20-neue-schulden",
+      "entries": 0,
+      "lastHash": "8b63626769406212d56d21eb6128a84d81abc001643c4dedce06c91cd3b871dd",
+      "root": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "questionId": "l-st-2026-12-20-rundfunk",
+      "entries": 0,
+      "lastHash": "fa591469a0eda894e56372803807f079a1aa8c35a3f00f5e7979e1e07267b054",
+      "root": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "questionId": "l-th-2026-12-20-polizeigesetz",
+      "entries": 0,
+      "lastHash": "0b6d31dede2f290f03d466ba3b219b6a1586f6b2a1971886eca4df35b636b4df",
+      "root": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "questionId": "w-2026-12-06-spritpreisdeckel",
+      "entries": 1,
+      "lastHash": "eac6d4586e552459f88ae7f3b66bdb12741ddd50403198c09901984aacd1b91f",
+      "root": "dd5f5b7cbbf29683749bca9cdc26aa0efce553b0d28f37a9907dee3ba63961a2"
+    },
+    {
+      "questionId": "w-2026-12-13-rente-nach-45-jahren",
+      "entries": 0,
+      "lastHash": "f93148aa587805b415131b7b0d203cd9f8660c583aa899c044c6b404c44dfe89",
+      "root": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "questionId": "w-2026-12-20-krankenkassen-selbstbehalt",
+      "entries": 1,
+      "lastHash": "5dd4612008763466ef5fad840570d6d4c30d82cf636ffe02afee1df45c864307",
+      "root": "bb4f70bf2795071b230c2ab813013c5271360f8c4093b66f0cca943c49399140"
+    }
+  ],
+  "groups": [],
+  "anchorHash": "acfcaeb829c84c5f76ebc58f6fdf36a6a523f2fcd0580f10bc6ce565e3e43cb2"
+}
