@@ -43,7 +43,8 @@ Eine GitHub Action (`.github/workflows/anker.yml`) läuft jeden Tag:
 4. lädt den von Nimbus unterschriebenen Stand jeder Frage nach `staende/<fragen-id>/<größe>.txt` und prüft, dass er
    und **jeder früher gespeicherte Stand** zum heutigen Protokoll passt (nur mit Datei `schluessel.txt`, dem
    öffentlichen Prüfschlüssel von Nimbus),
-5. speichert alles als Commit.
+5. holt für jeden Anker einen Zeitstempel (nächster Abschnitt),
+6. speichert alles als Commit, auch die Mitgliederprotokolle (`mitglieder/`).
 
 Unterschriebene Stände kann Nimbus nicht abstreiten. Wer irgendwann einen Stand gespeichert hat, der nicht zum
 heutigen Protokoll passt, hält einen Beweis in der Hand, dass Nimbus verschiedenen Menschen verschiedene Protokolle
@@ -51,7 +52,36 @@ gezeigt hat.
 
 Schlägt Schritt 3 fehl, wird der Lauf rot. Die Commit-Geschichte ist der öffentliche Beleg.
 
+## Zeitstempel in Bitcoin
+
+Neben jedem Anker liegt eine Beweisdatei `anker/<datum>.json.ots` ([OpenTimestamps](https://opentimestamps.org), offenes
+Verfahren). Sie belegt, dass genau dieser Anker **spätestens** zu einem bestimmten Zeitpunkt existierte. Dafür musst du weder
+Nimbus noch GitHub vertrauen. Übertragen wird nur ein Hashwert. Die Bestätigung aus Bitcoin dauert meist einige Stunden, der
+nächste tägliche Lauf trägt sie nach.
+
+Schnell prüfen, ob alle Anker zu ihren Beweisen passen (ohne Netz, vergleicht nur die Hashwerte):
+
+```bash
+node zeitstempel.ts --pruefen
+```
+
+Einen Beweis bis in den Bitcoin-Block prüfen (Python 3 nötig):
+
+```bash
+python3 -m venv ots && ots/bin/pip install --require-hashes -r requirements.txt
+ots/bin/ots --no-bitcoin verify anker/<datum>.json.ots
+```
+
+Das Programm nennt Blocknummer und Merkle-Wurzel; vergleiche sie mit einem Block-Explorer deiner Wahl. Ganz ohne Vertrauen in
+andere geht es mit einem eigenen Bitcoin-Knoten, dann ohne `--no-bitcoin`.
+
+Die Zeitstempel gibt es erst seit Ende Dezember 2026. Ältere Anker wurden nachträglich gestempelt: Ihr Beweis zeigt nur, dass
+es sie zu diesem späteren Zeitpunkt gab.
+
 ## Grenzen (ehrlich)
+
+- Ein Zeitstempel beweist nur, **wann** ein Anker spätestens existierte. Er beweist nicht, dass die Stimmen echt sind, und nicht,
+  dass Nimbus nicht zusätzlich einen zweiten, anderen Anker gestempelt hat.
 
 - Gezählt wird weiter das ganze Protokoll in einem Durchgang. Bei sehr vielen Stimmen (viele Millionen) braucht das
   viel Arbeitsspeicher und Zeit; das Laden ist durch die Stapel schon klein, das Zählen noch nicht.

@@ -88,8 +88,10 @@ async function main(): Promise<number> {
     console.error("Anker hat ein unbekanntes Format.")
     return 1
   }
-  await writeFile(path.join(ANCHORS, `${today}.json`), `${JSON.stringify(anchor, null, 2)}\n`)
-  console.log(`Anker ${today}: ${anchor.questions.length} Fragen.`)
+  // A timestamped anchor (zeitstempel.ts) stays as it is: a second run on the same day must not break its proof.
+  const stamped = await readFile(path.join(ANCHORS, `${today}.json.ots`)).then(() => true, () => false)
+  if (!stamped) await writeFile(path.join(ANCHORS, `${today}.json`), `${JSON.stringify(anchor, null, 2)}\n`)
+  console.log(`Anker ${today}: ${anchor.questions.length} Fragen${stamped ? " (heute schon gespeichert und gestempelt)" : ""}.`)
 
   let ok = true
   for (const { questionId } of anchor.questions) {

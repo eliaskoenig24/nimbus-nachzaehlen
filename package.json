@@ -6,7 +6,8 @@
   "engines": { "node": ">=24" },
   "scripts": {
     "count": "node count.ts",
-    "taeglich": "node taeglich.ts"
+    "taeglich": "node taeglich.ts",
+    "zeitstempel": "node zeitstempel.ts"
   },
   "dependencies": {
     "@semaphore-protocol/core": "4.14.5",
