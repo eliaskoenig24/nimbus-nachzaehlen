@@ -1,0 +1,42 @@
+{
+  "format": "ocv-members-v1",
+  "groupId": "weitere",
+  "entries": [
+    {
+      "seq": 1,
+      "groupId": "weitere",
+      "kind": "void",
+      "position": 0,
+      "commitment": "0",
+      "prevHash": "77b59b61e5a30c98b2d411a50714bd78cea786735998b1ce06732bc5edd9594c",
+      "entryHash": "57dc0495ef0855e8095006e9bacaeefdeba9c126cae18e915b31366f4b63f636"
+    },
+    {
+      "seq": 2,
+      "groupId": "weitere",
+      "kind": "void",
+      "position": 1,
+      "commitment": "0",
+      "prevHash": "57dc0495ef0855e8095006e9bacaeefdeba9c126cae18e915b31366f4b63f636",
+      "entryHash": "a4022c4b7d167414e74d8f2ec0218fbdea61bb799b3bad137caa5c3355bb58c2"
+    },
+    {
+      "seq": 3,
+      "groupId": "weitere",
+      "kind": "void",
+      "position": 2,
+      "commitment": "0",
+      "prevHash": "a4022c4b7d167414e74d8f2ec0218fbdea61bb799b3bad137caa5c3355bb58c2",
+      "entryHash": "4c8808aed98e10ba280dc39db3bff08c245a68c2f157c5ee2c15678258eb790f"
+    },
+    {
+      "seq": 4,
+      "groupId": "weitere",
+      "kind": "join",
+      "position": 3,
+      "commitment": "8215324919996914467862284382020770772741486723642630882771800481747985668681",
+      "prevHash": "4c8808aed98e10ba280dc39db3bff08c245a68c2f157c5ee2c15678258eb790f",
+      "entryHash": "aafea6a0a47623a23ea74ecf23e635a92eeddc143296b45e14838e2ef10ee6c0"
+    }
+  ]
+}
